@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playing Game - Hackathon Trivia App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/game-play.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="gamePlayApp">
+        <!-- Loading State -->
+        <div id="loading" class="loading">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Loading game...</p>
+        </div>
+
+        <!-- Game Play Content -->
+        <div id="gamePlayContent" class="game-play-content" style="display: none;">
+            <!-- Game Header -->
+            <div class="game-play-header">
+                <h1 id="gameTitle">Game Title</h1>
+                <div class="game-meta">
+                    <span id="teamName" class="team-name">Team Name</span>
+                    <span id="timeRemaining" class="time-remaining">Time Remaining</span>
+                </div>
+            </div>
+
+            <!-- Game Rounds -->
+            <div id="gameRounds" class="game-rounds">
+                <!-- Rounds will be populated by JavaScript -->
+            </div>
+
+        </div>
+
+        <!-- Error State -->
+        <div id="errorState" class="error-state" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h2>Game Not Available</h2>
+            <p id="errorMessage">The game you're trying to play is not available or you don't have permission to play it.</p>
+            <button id="closeWindow" class="btn btn-primary">Close Window</button>
+        </div>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="/js/game-play.js"></script>
+</body>
+</html>

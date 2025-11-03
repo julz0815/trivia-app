@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Editor - Hackathon Trivia App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Header and Navigation Styles */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-brand i {
+            font-size: 1.8rem;
+        }
+        
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-left: auto;
+        }
+        
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .main-content {
+            min-height: calc(100vh - 80px);
+            background: #f8f9fa;
+            padding: 20px 0;
+        }
+        
+        .game-editor {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .editor-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .form-section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .form-section h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        .round-item {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+        }
+        
+        .round-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .round-type-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .round-type-btn {
+            padding: 8px 16px;
+            border: 2px solid #667eea;
+            background: transparent;
+            color: #667eea;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .round-type-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .file-upload-area {
+            border: 2px dashed #667eea;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            background: #f8f9fa;
+            margin: 15px 0;
+        }
+        
+        .file-upload-area.dragover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        .answer-item {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .answer-item input[type="text"] {
+            flex: 1;
+        }
+        
+        .answer-item input[type="number"] {
+            width: 80px;
+        }
+        
+        .answer-item input[type="checkbox"] {
+            margin-right: 5px;
+        }
+        
+        .btn-remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .btn-add {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .bonus-section {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .bonus-section h4 {
+            color: #856404;
+            margin-top: 0;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .question-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: white;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .question-header h6 {
+            margin: 0;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        .questions-section {
+            margin-top: 20px;
+        }
+
+        .questions-list {
+            margin-bottom: 15px;
+        }
+
+        .text-muted {
+            color: #6c757d;
+            font-style: italic;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .question-form {
+            margin-bottom: 20px;
+        }
+
+        .question-form .form-group {
+            margin-bottom: 15px;
+        }
+
+        .question-form textarea {
+            width: 100%;
+            min-height: 80px;
+            resize: vertical;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .question-form select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+            appearance: auto;
+            -webkit-appearance: menulist;
+            -moz-appearance: menulist;
+        }
+
+        .bonus-content .form-group textarea {
+            width: 100%;
+            min-height: 80px;
+            resize: vertical;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .round-description {
+            width: 100%;
+            min-height: 60px;
+            resize: vertical;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .round-header-saved {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+        }
+
+        .round-title-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .enable-round {
+            padding: 6px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+            margin-left: 10px;
+        }
+
+        .round-type-display {
+            padding: 10px 0;
+        }
+
+        .round-type-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+            color: white;
+        }
+
+        .round-type-badge.text {
+            background-color: #007bff;
+        }
+
+        .round-type-badge.picture {
+            background-color: #28a745;
+        }
+
+        .round-type-badge.audio {
+            background-color: #ffc107;
+            color: #212529;
+        }
+
+        .round-enabled {
+            border: 2px solid #28a745 !important;
+            background-color: #f8fff9 !important;
+            transition: all 0.3s ease;
+        }
+
+        .round-disabled {
+            border: 2px solid #dc3545 !important;
+            background-color: #fff8f8 !important;
+            transition: all 0.3s ease;
+        }
+
+        .picture-upload-section {
+            border: 2px dashed #ced4da;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+
+        .picture-preview {
+            text-align: center;
+        }
+
+        .uploaded-image {
+            max-width: 300px;
+            max-height: 200px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 15px;
+        }
+
+        .picture-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .answers-section {
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            background-color: #f8f9fa;
+        }
+
+        .answer-item {
+            border: 1px solid #dee2e6;
+            border-radius: 6px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .answer-item .form-group {
+            margin-bottom: 0;
+            flex: 1;
+        }
+
+        .answer-item .form-group:first-child {
+            flex: 2;
+        }
+
+        .answer-item .form-group:last-child {
+            flex: 0 0 120px;
+        }
+
+        .answer-item input,
+        .answer-item select {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .question-points {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+            appearance: auto;
+            -webkit-appearance: menulist;
+            -moz-appearance: menulist;
+        }
+
+        .bonus-content .form-group select {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+        }
+
+        .bonus-section .form-group {
+            margin-bottom: 10px;
+        }
+
+        .bonus-section .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 0;
+            font-weight: normal;
+        }
+
+        .bonus-section .form-group input[type="checkbox"] {
+            margin: 0;
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="container">
+                <div class="nav-brand">
+                    <i class="fas fa-brain"></i>
+                    <span>Hackathon Trivia App</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="/" class="nav-link">Home</a>
+                    <a href="/games" class="nav-link">Games</a>
+                    <a href="/teams" class="nav-link">Teams</a>
+                    <a href="/profile" class="nav-link">Profile</a>
+                    <a href="/admin.html" class="nav-link">Admin</a>
+                    <span class="nav-link" id="navUser">Loading...</span>
+                    <button class="btn btn-outline" id="logoutBtn">Logout</button>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="game-editor">
+                <div class="editor-header">
+                    <h1 id="editorTitle">Game Editor</h1>
+                    <div>
+                        <button class="btn btn-secondary" id="backBtn">← Back to Games</button>
+                        <button class="btn btn-primary" id="saveBtn">Save Game</button>
+                    </div>
+                </div>
+
+                <div class="editor-tabs">
+                    <button class="tab-btn active" data-tab="basic">Basic Info</button>
+                    <button class="tab-btn" data-tab="rounds">Rounds & Questions</button>
+                    <button class="tab-btn" data-tab="answers">Answers</button>
+                    <button class="tab-btn" data-tab="settings">Settings</button>
+                </div>
+
+                <!-- Basic Info Tab -->
+                <div id="basicTab" class="tab-content active">
+                    <div class="form-section">
+                        <h3>Game Information</h3>
+                        <form id="basicInfoForm">
+                            <div class="form-group">
+                                <label for="gameName">Game Name</label>
+                                <input type="text" id="gameName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gameDescription">Description</label>
+                                <textarea id="gameDescription" name="description" rows="5" style="width: 100%; resize: vertical;"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="startTime">Start Time</label>
+                                <input type="datetime-local" id="startTime" name="start_time" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="endTime">End Time</label>
+                                <input type="datetime-local" id="endTime" name="end_time" required>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Background Image</h3>
+                        <div class="file-upload-area" id="backgroundUploadArea">
+                            <p>Drag and drop a background image here, or click to select</p>
+                            <input type="file" id="backgroundImage" accept="image/*" style="display: none;">
+                            <button type="button" class="btn btn-outline" id="selectBackgroundBtn">Select Image</button>
+                        </div>
+                        <div id="backgroundPreview" style="margin-top: 15px;"></div>
+                    </div>
+                </div>
+
+                <!-- Rounds & Questions Tab -->
+                <div id="roundsTab" class="tab-content">
+                    <div class="form-section">
+                        <h3>Game Rounds</h3>
+                        <div id="roundsList">
+                            <!-- Rounds will be loaded here -->
+                        </div>
+                        <button type="button" class="btn btn-primary" id="addRoundBtn">Add Round</button>
+                    </div>
+                </div>
+
+                <!-- Answers Tab -->
+                <div id="answersTab" class="tab-content">
+                    <div class="form-section">
+                        <h3>Team Answers & Scoring</h3>
+                        <p style="margin-bottom: 20px;">Review and adjust team answers. The system will automatically suggest scores, but you can manually adjust them.</p>
+                        <div id="answersList">
+                            <!-- Answers will be loaded here -->
+                        </div>
+                        <button type="button" class="btn btn-primary" id="autoScoreBtn" style="margin-top: 20px;">
+                            <i class="fas fa-robot"></i> Auto-Score All Answers
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Settings Tab -->
+                <div id="settingsTab" class="tab-content">
+                    <div class="form-section">
+                        <h3>Game Settings</h3>
+                        <div class="form-group">
+                            <label for="maxAttempts">Max Attempts per Question</label>
+                            <input type="number" id="maxAttempts" name="max_attempts" min="1" value="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="timePerQuestion">Time per Question (seconds)</label>
+                            <input type="number" id="timePerQuestion" name="time_per_question" min="10" value="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="showCorrectAnswers">Show Correct Answers After Game</label>
+                            <input type="checkbox" id="showCorrectAnswers" name="show_correct_answers" checked>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section" style="margin-top: 30px;">
+                        <h3>AI Auto-Scoring Settings</h3>
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 10px;">
+                                <input type="checkbox" id="enableAiScoring" name="enable_ai_scoring" value="1">
+                                <span>Enable AI-powered auto-scoring for answer validation</span>
+                            </label>
+                            <p style="color: #666; font-size: 0.9rem; margin-top: 5px;">
+                                When enabled, the system will use AI to automatically score team answers, handling typos, different word orders, and similar answers.
+                            </p>
+                        </div>
+                        <div class="form-group" id="openaiKeyGroup" style="display: none;">
+                            <label for="openaiApiKey">OpenAI API Key</label>
+                            <input type="password" id="openaiApiKey" name="openai_api_key" placeholder="sk-..." style="font-family: monospace;">
+                            <p style="color: #666; font-size: 0.9rem; margin-top: 5px;">
+                                Your API key is encrypted and stored securely. Get your key from <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI Platform</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-secondary" id="cancelBtn">Cancel</button>
+                    <button class="btn btn-primary" id="saveGameBtn">Save Game</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/js/admin-game-editor.js"></script>
+</body>
+</html>

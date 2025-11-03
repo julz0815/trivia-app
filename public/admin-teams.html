@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Teams | Hackathon Trivia App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Fallback styles to ensure basic styling works */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        .header .container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { font-size: 1.5rem; font-weight: bold; }
+        .nav-menu { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
+        .main-content { padding: 2rem 0; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .admin-list { background: white; border-radius: 10px; padding: 1rem; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        .admin-item { padding: 1rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .btn { padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-outline { background: transparent; border: 1px solid #667eea; color: #667eea; }
+        .text-center { text-align: center; }
+        .text-danger { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>Hackathon Trivia App</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/games" class="nav-link">Games</a>
+                <a href="/teams" class="nav-link">Teams</a>
+                <a href="/profile" class="nav-link">Profile</a>
+                <a href="/admin.html" class="nav-link">Admin</a>
+                <span class="nav-user" id="navUser">Loading...</span>
+                <button class="btn btn-primary" id="logoutBtn">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Admin Panel - Teams</h1>
+                <div class="admin-actions">
+                    <button class="btn btn-primary" id="showAddTeamBtn">
+                        <i class="fas fa-plus"></i> Add Team
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-list" id="teamsList">
+                <div class="loading-spinner" id="loadingSpinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading teams...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Team Modal -->
+    <div class="modal-overlay" id="addTeamModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Team</h3>
+                <button class="modal-close" id="closeAddTeamModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addTeamForm">
+                    <input type="hidden" id="addTeamId" name="id">
+                    <div class="form-group">
+                        <label for="addTeamName">Team Name</label>
+                        <input type="text" id="addTeamName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="addTeamDescription">Description</label>
+                        <textarea id="addTeamDescription" name="description" rows="3"></textarea>
+                    </div>
+                    
+                    <!-- Team Captain Selection -->
+                    <div class="form-group">
+                        <label for="addTeamCaptain">Team Captain</label>
+                        <select id="addTeamCaptain" name="captain_id" required>
+                            <option value="">Choose a captain...</option>
+                            <!-- Options will be loaded here -->
+                        </select>
+                    </div>
+                    
+                    <!-- Team Members Section -->
+                    <div class="team-members-section">
+                        <h4>Team Members</h4>
+                        <div class="form-group">
+                            <label for="addTeamMembersSelect">Select Team Members</label>
+                            <select id="addTeamMembersSelect" class="form-control" multiple size="4">
+                                <!-- Options will be loaded here -->
+                            </select>
+                            <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple users</small>
+                        </div>
+                        <div id="addTeamMembersList" class="members-list">
+                            <!-- Selected members will be displayed here -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelAddTeam">Cancel</button>
+                <button class="btn btn-primary" id="submitAddTeam">Add Team</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Team Modal -->
+    <div class="modal-overlay" id="editTeamModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Team</h3>
+                <button class="modal-close" id="closeEditTeamModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editTeamForm">
+                    <input type="hidden" id="editTeamId" name="id">
+                    <div class="form-group">
+                        <label for="editTeamName">Team Name</label>
+                        <input type="text" id="editTeamName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTeamDescription">Description</label>
+                        <textarea id="editTeamDescription" name="description" rows="3"></textarea>
+                    </div>
+                    
+                    <!-- Team Captain Selection -->
+                    <div class="form-group">
+                        <label for="editTeamCaptain">Team Captain</label>
+                        <select id="editTeamCaptain" name="captain_id" required>
+                            <option value="">Choose a captain...</option>
+                            <!-- Options will be loaded here -->
+                        </select>
+                    </div>
+                    
+                    <!-- Team Members Section -->
+                    <div class="team-members-section">
+                        <h4>Team Members</h4>
+                        <div id="teamMembersList" class="members-list">
+                            <!-- Members will be loaded here -->
+                        </div>
+                        
+                        <!-- Add Member Section -->
+                        <div class="add-member-section">
+                            <h4>Add Team Member</h4>
+                            <div class="form-group">
+                                <label for="addMemberSelect">Select User to Add</label>
+                                <select id="addMemberSelect" class="form-control">
+                                    <option value="">Choose a user...</option>
+                                    <!-- Options will be loaded here -->
+                                </select>
+                            </div>
+                            <button type="button" class="btn btn-primary" id="addMemberBtn">Add to Team</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelEditTeam">Cancel</button>
+                <button class="btn btn-primary" id="submitEditTeam">Update Team</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin-teams.js"></script>
+</body>
+</html>

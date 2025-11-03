@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Games | Hackathon Trivia App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Fallback styles to ensure basic styling works */
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f5; }
+        .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        .header .container { display: flex; justify-content: space-between; align-items: center; }
+        .nav-brand { font-size: 1.5rem; font-weight: bold; }
+        .nav-menu { display: flex; align-items: center; gap: 1rem; margin-left: auto; }
+        .main-content { padding: 2rem 0; }
+        .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .admin-list { background: white; border-radius: 10px; padding: 1rem; box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+        .admin-item { padding: 1rem; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
+        .btn { padding: 0.5rem 1rem; border: none; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; }
+        .btn-primary { background: #667eea; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        .btn-outline { background: transparent; border: 1px solid #667eea; color: #667eea; }
+        .text-center { text-align: center; }
+        .text-danger { color: #dc3545; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-brain"></i>
+                <span>Hackathon Trivia App</span>
+            </div>
+            <nav class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/games" class="nav-link">Games</a>
+                <a href="/teams" class="nav-link">Teams</a>
+                <a href="/profile" class="nav-link">Profile</a>
+                <a href="/admin.html" class="nav-link">Admin</a>
+                <span class="nav-user" id="navUser">Loading...</span>
+                <button class="btn btn-primary" id="logoutBtn">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Admin Panel - Games</h1>
+                <div class="admin-actions">
+                    <button class="btn btn-primary" id="showAddGameBtn">
+                        <i class="fas fa-plus"></i> Add Game
+                    </button>
+                </div>
+            </div>
+
+            <div class="admin-list" id="gamesList">
+                <div class="loading-spinner" id="loadingSpinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading games...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Game Modal -->
+    <div class="modal-overlay" id="addGameModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Add New Game</h3>
+                <button class="modal-close" id="closeAddGameModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addGameForm">
+                    <div class="form-group">
+                        <label for="newGameName">Game Name</label>
+                        <input type="text" id="newGameName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="newGameDescription">Description</label>
+                        <textarea id="newGameDescription" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="newGameStartTime">Start Time</label>
+                            <input type="datetime-local" id="newGameStartTime" name="start_time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="newGameEndTime">End Time</label>
+                            <input type="datetime-local" id="newGameEndTime" name="end_time" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelAddGame">Cancel</button>
+                <button class="btn btn-primary" id="submitAddGame">Add Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Game Modal -->
+    <div class="modal-overlay" id="editGameModal" style="display: none;">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Game</h3>
+                <button class="modal-close" id="closeEditGameModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editGameForm">
+                    <input type="hidden" id="editGameId" name="id">
+                    <div class="form-group">
+                        <label for="editGameName">Game Name</label>
+                        <input type="text" id="editGameName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editGameDescription">Description</label>
+                        <textarea id="editGameDescription" name="description" rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="editGameStartTime">Start Time</label>
+                            <input type="datetime-local" id="editGameStartTime" name="start_time" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="editGameEndTime">End Time</label>
+                            <input type="datetime-local" id="editGameEndTime" name="end_time" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelEditGame">Cancel</button>
+                <button class="btn btn-primary" id="submitEditGame">Update Game</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin-games.js"></script>
+</body>
+</html>

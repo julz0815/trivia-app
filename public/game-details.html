@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Details - Hackathon Trivia App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-brain"></i>
+                    <span>Hackathon Trivia App</span>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#" class="nav-link" data-page="home">Home</a>
+                    <a href="#" class="nav-link" data-page="games">Games</a>
+                    <a href="#" class="nav-link" data-page="teams">Teams</a>
+                    <a href="#" class="nav-link" data-page="profile">Profile</a>
+                    <a href="#" class="nav-link" data-page="admin" id="adminLink" style="display: none;">Admin</a>
+                    <div class="nav-auth" id="navAuth" style="display: none;">
+                        <button class="btn btn-primary" id="loginBtn">Login</button>
+                        <button class="btn btn-secondary" id="registerBtn">Register</button>
+                    </div>
+                    <div class="nav-user" id="navUser" style="display: none;">
+                        <span id="userName"></span>
+                        <button class="btn btn-outline" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Loading State -->
+                <div id="loading" class="loading">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading game details...</p>
+                </div>
+
+                <!-- Game Details -->
+                <div id="gameDetails" class="game-details" style="display: none;">
+                    <!-- Top Navigation Section -->
+                    <div class="top-navigation-section">
+                        <button id="backBtn" class="btn btn-outline">
+                            <i class="fas fa-arrow-left"></i> Back to Games
+                        </button>
+                        <div id="actionButtons" class="action-buttons" style="display: none;">
+                            <!-- Content will be populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Game Header -->
+                    <div class="game-header">
+                        <h1 id="gameTitle">Game Title</h1>
+                        <div class="game-meta">
+                            <span id="gameStatus" class="game-status">active</span>
+                            <span id="gameDuration">Duration: 2 weeks</span>
+                        </div>
+                    </div>
+
+
+                    <!-- Game Information -->
+                    <div class="game-info-section">
+                        <div class="info-card">
+                            <h3><i class="fas fa-info-circle"></i> Game Information</h3>
+                            <div class="info-grid">
+                                <div class="info-item">
+                                    <label>Description:</label>
+                                    <p id="gameDescription">Game description will appear here</p>
+                                </div>
+                                <div class="info-item">
+                                    <label>Start Time:</label>
+                                    <p id="gameStartTime">Start time will appear here</p>
+                                </div>
+                                <div class="info-item">
+                                    <label>End Time:</label>
+                                    <p id="gameEndTime">End time will appear here</p>
+                                </div>
+                                <div class="info-item">
+                                    <label>Created by:</label>
+                                    <p id="gameCreator">Creator name will appear here</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Team Actions -->
+                    <div id="teamActions" class="team-actions-section" style="display: none;">
+                        <div class="info-card">
+                            <h3><i class="fas fa-users"></i> Team Participation</h3>
+                            <div id="teamActionContent">
+                                <!-- Content will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Participating Teams -->
+                    <div class="participating-teams-section">
+                        <div class="info-card">
+                            <h3><i class="fas fa-trophy"></i> Participating Teams</h3>
+                            <div id="participatingTeams">
+                                <p class="no-teams">Loading participating teams...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error State -->
+                <div id="errorState" class="error-state" style="display: none;">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>Game Not Found</h2>
+                    <p>The game you're looking for doesn't exist or you don't have permission to view it.</p>
+                    <button id="backToGamesBtn" class="btn btn-primary">Back to Games</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Toast Container -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="/js/game-details.js"></script>
+</body>
+</html>

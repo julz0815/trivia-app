@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hackathon Trivia App</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-brain"></i>
+                    <span>Hackathon Trivia App</span>
+                </div>
+                <div class="nav-menu" id="navMenu">
+                    <a href="#" class="nav-link" data-page="home">Home</a>
+                    <a href="#" class="nav-link" data-page="games">Games</a>
+                    <a href="#" class="nav-link" data-page="teams">Teams</a>
+                    <a href="#" class="nav-link" data-page="profile">Profile</a>
+                    <a href="#" class="nav-link" data-page="admin" id="adminLink" style="display: none;">Admin</a>
+                    <div class="nav-auth" id="navAuth">
+                        <button class="btn btn-primary" id="loginBtn">Login</button>
+                        <button class="btn btn-secondary" id="registerBtn">Register</button>
+                    </div>
+                    <div class="nav-user" id="navUser" style="display: none;">
+                        <span id="userName"></span>
+                        <button class="btn btn-outline" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+                <div class="nav-toggle" id="navToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <div id="homePage" class="page active">
+                <div class="hero">
+                    <h1>Welcome to Hackathon Trivia App</h1>
+                    <p>Test your knowledge, compete with teams, and climb the leaderboards!</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary btn-large" data-page="games">Join a Game</button>
+                        <button class="btn btn-secondary btn-large" data-page="teams">Create Team</button>
+                    </div>
+                </div>
+                
+                <div class="features">
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Team Play</h3>
+                        <p>Create teams, invite friends, and compete together in trivia games.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-trophy"></i>
+                        <h3>Smart Scoring</h3>
+                        <p>Intelligent answer matching with partial credit and manual review options.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Analytics</h3>
+                        <p>Detailed analytics and leaderboards to track your team's performance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Login Page -->
+            <div id="loginPage" class="page">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <h2>Login</h2>
+                        <form id="loginForm">
+                            <div class="form-group">
+                                <label for="loginUsername">Username or Email</label>
+                                <input type="text" id="loginUsername" name="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <input type="password" id="loginPassword" name="password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Login</button>
+                        </form>
+                        <p class="auth-switch">
+                            Don't have an account? <a href="#" id="showRegister">Register here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Register Page -->
+            <div id="registerPage" class="page">
+                <div class="auth-container">
+                    <div class="auth-card">
+                        <h2>Register</h2>
+                        <form id="registerForm">
+                            <div class="form-group">
+                                <label for="registerUsername">Username</label>
+                                <input type="text" id="registerUsername" name="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerEmail">Email</label>
+                                <input type="email" id="registerEmail" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="registerPassword">Password</label>
+                                <input type="password" id="registerPassword" name="password" required>
+                                <div class="password-requirements">
+                                    <small>Password must contain:</small>
+                                    <ul>
+                                        <li>At least 8 characters</li>
+                                        <li>One uppercase letter (A-Z)</li>
+                                        <li>One lowercase letter (a-z)</li>
+                                        <li>One number (0-9)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmRegisterPassword">Confirm Password</label>
+                                <input type="password" id="confirmRegisterPassword" name="confirm_password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-full">Register</button>
+                        </form>
+                        <p class="auth-switch">
+                            Already have an account? <a href="#" id="showLogin">Login here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Games Page -->
+            <div id="gamesPage" class="page">
+                <div class="page-header">
+                    <h2>Active Games</h2>
+                    <button class="btn btn-primary" id="refreshGames">Refresh</button>
+                </div>
+                <div id="gamesList" class="games-grid">
+                    <!-- Games will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Teams Page -->
+            <div id="teamsPage" class="page">
+                <div class="page-header">
+                    <h2>My Teams</h2>
+                    <button class="btn btn-primary" id="createTeamBtn">Create Team</button>
+                </div>
+                <div id="teamsList" class="teams-grid">
+                    <!-- Teams will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div id="profilePage" class="page">
+                <div class="page-header">
+                    <h2>Profile</h2>
+                </div>
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <h3>User Information</h3>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label for="profileUsername">Username</label>
+                                <input type="text" id="profileUsername" name="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileEmail">Email</label>
+                                <input type="email" id="profileEmail" name="email" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+                    <div class="profile-card">
+                        <h3>Change Password</h3>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label for="currentPassword">Current Password</label>
+                                <input type="password" id="currentPassword" name="current_password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newPassword">New Password</label>
+                                <input type="password" id="newPassword" name="new_password" required>
+                                <div class="password-requirements">
+                                    <small>Password must contain:</small>
+                                    <ul>
+                                        <li>At least 8 characters</li>
+                                        <li>One uppercase letter (A-Z)</li>
+                                        <li>One lowercase letter (a-z)</li>
+                                        <li>One number (0-9)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="confirmNewPassword">Confirm New Password</label>
+                                <input type="password" id="confirmNewPassword" name="confirm_new_password" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">Change Password</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Page -->
+            <div id="adminPage" class="page">
+                <div class="page-header">
+                    <h2>Admin Panel</h2>
+                </div>
+                <div class="admin-tabs">
+                    <a href="/admin.html" class="tab-btn active">Admin Overview</a>
+                    <a href="/admin-users.html" class="tab-btn">Users</a>
+                    <a href="/admin-games.html" class="tab-btn">Games</a>
+                    <a href="/admin-teams.html" class="tab-btn">Teams</a>
+                </div>
+                
+                <div class="tab-content">
+                    <div id="adminUsers" class="tab-pane active">
+                        <div class="admin-actions">
+                            <button class="btn btn-primary" id="refreshUsers">Refresh</button>
+                        </div>
+                        <div id="usersList" class="admin-list">
+                            <!-- Users will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div id="adminGames" class="tab-pane">
+                        <div class="admin-actions">
+                            <button class="btn btn-primary" id="createGameBtn">Create Game</button>
+                            <button class="btn btn-secondary" id="refreshGamesAdmin">Refresh</button>
+                        </div>
+                        <div id="adminGamesList" class="admin-list">
+                            <!-- Games will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <div id="adminTeams" class="tab-pane">
+                        <div class="admin-actions">
+                            <button class="btn btn-secondary" id="refreshTeamsAdmin">Refresh</button>
+                        </div>
+                        <div id="adminTeamsList" class="admin-list">
+                            <!-- Teams will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Detail Page -->
+            <div id="gameDetailPage" class="page">
+                <div class="page-header">
+                    <button class="btn btn-outline" id="backToGames">← Back to Games</button>
+                    <h2 id="gameTitle">Game Details</h2>
+                </div>
+                <div id="gameContent">
+                    <!-- Game content will be loaded here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Modals -->
+        <div id="modalOverlay" class="modal-overlay">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3 id="modalTitle">Modal Title</h3>
+                    <button class="modal-close" id="modalClose">&times;</button>
+                </div>
+                <div class="modal-body" id="modalBody">
+                    <!-- Modal content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+            <div class="spinner"></div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toastContainer" class="toast-container"></div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
